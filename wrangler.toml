@@ -1,0 +1,6 @@
+name = "straysheeppiercing"
+pages_build_output_dir = "dist"
+compatibility_date = "2024-01-01"
+# Optional: add a custom build command if needed
+# build = { command = "npm run build" }
+
