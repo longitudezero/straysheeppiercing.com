@@ -807,38 +807,46 @@ a:hover {
 }
 
 .about-image-container {
+  --about-frame-offset: clamp(20px, 2.8vw, 34px);
   position: relative;
   width: 100%;
-  max-width: 450px;
+  max-width: calc(450px + var(--about-frame-offset));
   margin: 0 auto;
+  padding: 0 var(--about-frame-offset) var(--about-frame-offset) 0;
+  isolation: isolate;
 }
 
 .about-img {
+  display: block;
   width: 100%;
   aspect-ratio: 1 / 1;
   object-fit: cover;
   border: 1px solid rgba(230, 26, 26, 0.2);
   position: relative;
   z-index: 2;
-  box-shadow: var(--shadow-lg);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
 }
 
+/* Portrait shadow: the dots taper diagonally toward the lower-right. */
 .about-img-frame {
   position: absolute;
-  top: 15px;
-  left: 15px;
-  width: 100%;
-  height: 100%;
-  border: 2px solid hsl(var(--clr-primary));
+  inset: var(--about-frame-offset) 0 0 var(--about-frame-offset);
   z-index: 1;
   pointer-events: none;
+  background-color: hsl(var(--clr-primary));
+  -webkit-mask: url("/Images/Filipe/halftone-diagonal.svg") center / 100% 100% no-repeat;
+  mask: url("/Images/Filipe/halftone-diagonal.svg") center / 100% 100% no-repeat;
 }
 
 .about-title {
-  font-size: 2.75rem;
-  margin-bottom: 0.2rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  margin: 0 0 0.35rem;
+}
+
+.about-name-img {
+  display: block;
+  width: min(100%, 400px);
+  height: auto;
+  object-fit: contain;
 }
 
 .about-subtitle {
@@ -847,18 +855,78 @@ a:hover {
   color: hsl(var(--clr-primary));
   text-transform: uppercase;
   letter-spacing: 0.15em;
-  margin-bottom: 2rem;
+  margin-bottom: 0.65rem;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+}
+
+.about-halftone-rule {
+  position: relative;
+  width: 100px;
+  height: 4px;
+  margin: 0 0 1.65rem;
+  background-color: hsl(var(--clr-primary));
+}
+
+.about-halftone-rule::after {
+  content: "";
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  width: 56px;
+  height: 12px;
+  transform: translateY(-50%);
+  background-color: inherit;
+  -webkit-mask: url("/Images/Filipe/halftone-edge.svg") left center / 100% auto no-repeat;
+  mask: url("/Images/Filipe/halftone-edge.svg") left center / 100% auto no-repeat;
 }
 
 .bio-text p {
   margin-bottom: 1.5rem;
   font-size: 1.05rem;
   line-height: 1.7;
+  color: hsl(var(--clr-text));
 }
 
+/* Matching halftone wings, mirrored away from the solid button. */
 .about-cta-box {
-  margin-top: 2rem;
+  --about-cta-wing: clamp(26px, 3.6vw, 46px);
+  margin-top: 1.75rem;
+  padding-inline: var(--about-cta-wing);
+}
+
+.about-cta {
+  position: relative;
+  max-width: 100%;
+  padding: 0.85rem clamp(0.8rem, 2vw, 1.8rem);
+  text-align: center;
+  white-space: normal;
+  isolation: isolate;
+}
+
+.about-cta::before,
+.about-cta::after {
+  content: "";
+  position: absolute;
+  inset-block: -1px;
+  width: var(--about-cta-wing);
+  background-color: inherit;
+  pointer-events: none;
+  -webkit-mask: url("/Images/Filipe/halftone-edge.svg") left center / 100% auto repeat-y;
+  mask: url("/Images/Filipe/halftone-edge.svg") left center / 100% auto repeat-y;
+}
+
+.about-cta::before {
+  right: calc(100% + 1px);
+  transform: scaleX(-1);
+}
+
+.about-cta::after {
+  left: calc(100% + 1px);
+}
+
+.about-cta:focus-visible {
+  outline: 2px solid hsl(var(--clr-text-dark));
+  outline-offset: 4px;
 }
 
 /* ==========================================================================
