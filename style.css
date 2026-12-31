@@ -1368,7 +1368,7 @@ footer {
 
 .hero-mascot-img {
   display: block;
-  width: clamp(120px, 33vh, 320px);
+  width: clamp(120px, 33vh, 480px);
   max-width: 100%;
   height: auto;
   object-fit: contain;
