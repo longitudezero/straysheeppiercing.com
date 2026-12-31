@@ -112,7 +112,7 @@ window.openLightbox = function(src, caption) {
   
   if (!lightbox || !img || !cap) return;
   
-  img.src = src;
+  img.src = src.startsWith('/') ? `${import.meta.env.BASE_URL}${src.slice(1)}` : src;
   cap.textContent = caption;
   lightbox.style.display = 'flex';
   document.body.style.overflow = 'hidden'; // Lock background scrolling
