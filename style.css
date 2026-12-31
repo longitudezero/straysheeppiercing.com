@@ -581,8 +581,8 @@ a:hover {
   content: "";
   position: absolute;
   z-index: -1;
-  inset: -36px -72px;
-  background: radial-gradient(ellipse at center, rgba(8, 8, 8, 0.83) 0%, rgba(8, 8, 8, 0.62) 45%, rgba(8, 8, 8, 0.25) 64%, transparent 77%);
+  inset: -60px -140px;
+  background: radial-gradient(ellipse closest-side at center, rgba(8, 8, 8, 0.86) 0%, rgba(8, 8, 8, 0.69) 40%, rgba(8, 8, 8, 0.3) 73%, transparent 100%);
   pointer-events: none;
 }
 
@@ -711,6 +711,25 @@ a:hover {
 .hero-ctas .hero-whatsapp:focus-visible {
   outline: 2px solid hsl(var(--clr-text-dark));
   outline-offset: 4px;
+}
+
+@media (min-width: 576px) {
+  .hero-ctas {
+    display: grid;
+    grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+    gap: 1rem;
+  }
+
+  .hero-ctas .btn {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+@media (min-width: 768px) {
+  .hero-offer {
+    margin-top: clamp(-56px, -5vh, -24px);
+  }
 }
 
 @media (max-width: 440px) {
