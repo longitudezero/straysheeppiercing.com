@@ -38,6 +38,7 @@
 
   /* Spacing */
   --section-pad: 4rem 1rem;
+  --halftone-divider-height: clamp(54px, 7vw, 82px);
 }
 
 @media (min-width: 768px) {
@@ -520,7 +521,6 @@ a:hover {
    HERO SECTION (With faded Stock background image)
    ========================================================================== */
 #hero {
-  --hero-halftone-height: clamp(54px, 7vw, 82px);
   position: relative;
   min-height: 100vh;
   min-height: 100svh;
@@ -528,7 +528,7 @@ a:hover {
   align-items: center;
   padding-top: 90px;
   /* Reserve the transition's height below the booking buttons. */
-  padding-bottom: calc(var(--hero-halftone-height) + 12px);
+  padding-bottom: calc(var(--halftone-divider-height) + 12px);
   overflow: hidden;
 }
 
@@ -762,12 +762,17 @@ a:hover {
   bottom: 0;
   left: 0;
   width: 100%;
-  height: var(--hero-halftone-height);
+  height: var(--halftone-divider-height);
   background-color: hsl(var(--clr-bg));
   pointer-events: none;
   z-index: 2;
   -webkit-mask: url("/Images/hero-halftone-divider.svg") center bottom / auto 100% repeat-x;
   mask: url("/Images/hero-halftone-divider.svg") center bottom / auto 100% repeat-x;
+}
+
+/* Blend the contact photo into the slightly darker footer background. */
+.vintage-divider--footer {
+  background-color: hsl(var(--clr-bg-darker));
 }
 
 /* ==========================================================================
@@ -1517,17 +1522,14 @@ a:hover {
 footer {
   background-color: hsl(var(--clr-bg-darker));
   padding: 3rem 0;
-  border-top: 1px solid rgba(230, 26, 26, 0.1);
 }
 
 .footer-logo {
-  font-family: var(--ff-headings);
-  font-size: 1.8rem;
-  font-weight: 700;
-  color: hsl(var(--clr-text));
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  margin-bottom: 1rem;
+  display: block;
+  width: clamp(180px, 24vw, 260px);
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto 0.65rem;
 }
 
 .copyright {
