@@ -520,13 +520,15 @@ a:hover {
    HERO SECTION (With faded Stock background image)
    ========================================================================== */
 #hero {
+  --hero-halftone-height: clamp(54px, 7vw, 82px);
   position: relative;
   min-height: 100vh;
   min-height: 100svh;
   display: flex;
   align-items: center;
   padding-top: 90px;
-  padding-bottom: clamp(36px, 5vh, 64px);
+  /* Reserve the transition's height below the booking buttons. */
+  padding-bottom: calc(var(--hero-halftone-height) + 12px);
   overflow: hidden;
 }
 
@@ -754,16 +756,18 @@ a:hover {
   }
 }
 
-/* Vintage Divider Cutout */
+/* Printed halftone transition: small dots grow into the next section's solid black. */
 .vintage-divider {
   position: absolute;
   bottom: 0;
   left: 0;
   width: 100%;
-  height: 40px;
+  height: var(--hero-halftone-height);
   background-color: hsl(var(--clr-bg));
-  clip-path: polygon(0 100%, 100% 100%, 100% 40px, 95% 0, 90% 40px, 85% 0, 80% 40px, 75% 0, 70% 40px, 65% 0, 60% 40px, 55% 0, 50% 40px, 45% 0, 40% 40px, 35% 0, 30% 40px, 25% 0, 20% 40px, 15% 0, 10% 40px, 5% 0, 0 40px);
-  z-index: 3;
+  pointer-events: none;
+  z-index: 2;
+  -webkit-mask: url("/Images/hero-halftone-divider.svg") center bottom / auto 100% repeat-x;
+  mask: url("/Images/hero-halftone-divider.svg") center bottom / auto 100% repeat-x;
 }
 
 /* ==========================================================================
