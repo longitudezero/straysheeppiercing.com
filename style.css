@@ -951,7 +951,7 @@ a:hover {
 .safety-card {
   background-color: rgba(28, 28, 28, 0.95);
   border: 1px solid rgba(230, 26, 26, 0.15);
-  padding: 2.5rem 2rem;
+  padding: 1.6rem 2rem 2.5rem;
   transition: var(--transition-smooth);
 }
 .safety-card:hover {
@@ -959,10 +959,22 @@ a:hover {
   transform: translateY(-5px);
 }
 
+/* The vintage SVG artwork has transparent margins; align the visible
+   illustrations in a common area so all three card headings stay level. */
 .safety-icon-wrapper {
-  color: hsl(var(--clr-primary));
-  margin-bottom: 1.5rem;
-  display: inline-flex;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: clamp(140px, 14vw, 184px);
+  margin-bottom: 1rem;
+}
+
+.safety-illustration {
+  display: block;
+  width: clamp(180px, 17vw, 224px);
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
 }
 
 .safety-card-title {
