@@ -770,6 +770,11 @@ a:hover {
   mask: url("/Images/hero-halftone-divider.svg") center bottom / auto 100% repeat-x;
 }
 
+/* Match the hero's existing halftone to the warm cream services background. */
+#hero .vintage-divider {
+  background-color: hsl(var(--clr-text-dark));
+}
+
 /* Blend the contact photo into the slightly darker footer background. */
 .vintage-divider--footer {
   background-color: hsl(var(--clr-bg-darker));
@@ -778,6 +783,21 @@ a:hover {
 /* ==========================================================================
    SERVICES & PRICING
    ========================================================================== */
+/* Warm cream paper behind the unchanged dark pricing table. */
+#services {
+  background-color: hsl(var(--clr-text-dark));
+}
+
+#services .section-header .section-title {
+  color: hsl(var(--clr-bg-card));
+  text-shadow: none;
+}
+
+#services .section-header .section-subtitle {
+  color: #4d4036;
+  text-shadow: none;
+}
+
 .pricing-card {
   background-color: hsl(var(--clr-bg-card));
   border: 1px solid rgba(230, 26, 26, 0.15);
